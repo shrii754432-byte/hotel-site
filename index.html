@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krrish Residency — Guptkashi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --dark: #0d0d0d;
+    --dark2: #161616;
+    --dark3: #1f1f1f;
+    --cream: #f5f0e8;
+    --text: #e8e0d0;
+    --text-muted: #9e9080;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+    transition: background 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-slides {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+  .hero-slide.active { opacity: 1; }
+  .hero-slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.7) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+    animation: fadeUp 1.2s ease forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tagline {
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-subtitle {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+  }
+  .hero-cta {
+    display: inline-block;
+    padding: 14px 40px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+  }
+  .hero-cta:hover {
+    background: var(--gold);
+    color: var(--dark);
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 40px; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  /* ABOUT */
+  .about {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-text p {
+    color: var(--text-muted);
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .stat {
+    border-left: 1px solid rgba(201,168,76,0.3);
+    padding-left: 20px;
+  }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+  .about-image {
+    position: relative;
+  }
+  .about-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+  }
+  .about-image::before {
+    content: '';
+    position: absolute;
+    top: -20px; left: -20px;
+    right: 20px; bottom: 20px;
+    border: 1px solid rgba(201,168,76,0.2);
+    z-index: -1;
+  }
+
+  /* GALLERY */
+  .gallery-section {
+    background: var(--dark2);
+    text-align: center;
+  }
+  .gallery-header { margin-bottom: 60px; }
+  .gallery-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 300px 300px;
+    gap: 12px;
+  }
+  .gallery-item {
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .gallery-item:first-child {
+    grid-row: span 2;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gallery-item:hover::after { opacity: 1; }
+
+  /* ROOMS */
+  .rooms-section { max-width: 1200px; margin: 0 auto; }
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .room-card {
+    background: var(--dark2);
+    padding: 40px 32px;
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .room-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .room-card:hover::before { transform: scaleX(1); }
+  .room-card:hover { border-color: rgba(201,168,76,0.2); }
+  .room-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px;
+    font-weight: 300;
+    color: rgba(201,168,76,0.1);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .room-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: var(--cream);
+  }
+  .room-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .room-features {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .room-features li {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+  }
+
+  /* LOCATION */
+  .location-section {
+    background: var(--dark2);
+  }
+  .location-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .location-map {
+    width: 100%;
+    height: 400px;
+    border: 0;
+    filter: grayscale(50%) contrast(1.1);
+  }
+  .location-info p {
+    color: var(--text-muted);
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+  .nearby-list { list-style: none; }
+  .nearby-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .nearby-list li span:first-child { color: var(--text); }
+  .nearby-list li span:last-child { color: var(--gold); }
+
+  /* CONTACT */
+  .contact-section {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-section::before {
+    content: 'KRRISH';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 200px;
+    font-weight: 600;
+    color: rgba(201,168,76,0.03);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .contact-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .contact-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 32px 24px;
+    transition: border-color 0.3s;
+  }
+  .contact-card:hover { border-color: rgba(201,168,76,0.4); }
+  .contact-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+  .contact-card-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .contact-card-value {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+    text-decoration: none;
+    display: block;
+  }
+  .contact-card-value:hover { color: var(--gold); }
+
+  .book-btn {
+    display: inline-block;
+    margin-top: 48px;
+    padding: 18px 56px;
+    background: var(--gold);
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .book-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark2);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 40px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+  footer p {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 24px auto;
+  }
+  .divider-left { margin: 24px 0; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: span 1; }
+    .rooms-grid { grid-template-columns: 1fr; }
+    .location-inner { grid-template-columns: 1fr; gap: 40px; }
+    .contact-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Krrish Residency</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active" style="background-image: url('20240515_191049.jpg')"></div>
+    <div class="hero-slide" style="background-image: url('20240515_190339.jpg')"></div>
+    <div class="hero-slide" style="background-image: url('20240209_174952.jpg')"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-tagline">Welcome to</p>
+    <h1 class="hero-title">Krrish<br><em>Residency</em></h1>
+    <p class="hero-subtitle">Guptkashi, Uttarakhand</p>
+    <a href="#contact" class="hero-cta">Book Your Stay</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div class="about-text">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">A Himalayan <em>Retreat</em><br>Like No Other</h2>
+      <div class="divider-left"></div>
+      <p>Nestled in the sacred town of Guptkashi, Krrish Residency offers a perfect blend of comfort and spirituality. Surrounded by towering deodar trees and offering breathtaking views of the snow-capped Himalayas, our property is a sanctuary for pilgrims and travelers alike.</p>
+      <p>Whether you're on your way to Kedarnath or simply seeking peace in the mountains, Krrish Residency promises warm hospitality, clean modern rooms, and an unforgettable Himalayan experience.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-number">12</div>
+          <div class="stat-label">Comfortable Rooms</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Guest Service</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Floors & Terraces</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Mountain Views</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-image">
+      <img src="20240514_144008.jpg" alt="Krrish Residency exterior">
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery-section">
+  <div class="gallery-header">
+    <p class="section-label">Visual Tour</p>
+    <h2 class="section-title">Our <em>Property</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="20240515_194742.jpg" alt="Night view">
+    </div>
+    <div class="gallery-item">
+      <img src="20240515_194847.jpg" alt="Rooms">
+    </div>
+    <div class="gallery-item">
+      <img src="20240515_185655.jpg" alt="Corridor">
+    </div>
+    <div class="gallery-item">
+      <img src="20240209_174952.jpg" alt="Himalayan view">
+    </div>
+    <div class="gallery-item">
+      <img src="20240515_191049.jpg" alt="Building">
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="rooms-section">
+    <p class="section-label">Accommodation</p>
+    <h2 class="section-title">Our <em>Rooms</em></h2>
+    <div class="divider-left"></div>
+    <div class="rooms-grid">
+      <div class="room-card">
+        <div class="room-number">01</div>
+        <div class="room-name">Deluxe Room</div>
+        <p class="room-desc">Spacious rooms with modern furnishings, comfortable beds, and large windows framing the Himalayan landscape.</p>
+        <ul class="room-features">
+          <li>Double Bed</li>
+          <li>Mountain View</li>
+          <li>Hot Water</li>
+          <li>Clean Linen</li>
+        </ul>
+      </div>
+      <div class="room-card">
+        <div class="room-number">02</div>
+        <div class="room-name">Twin Room</div>
+        <p class="room-desc">Perfect for pilgrims and friends travelling together. Two beds, clean bathrooms, and a serene balcony view.</p>
+        <ul class="room-features">
+          <li>Twin Beds</li>
+          <li>Balcony Access</li>
+          <li>Hot Water</li>
+          <li>Fan & Light</li>
+        </ul>
+      </div>
+      <div class="room-card">
+        <div class="room-number">03</div>
+        <div class="room-name">Family Room</div>
+        <p class="room-desc">Ideal for families on a pilgrimage. Comfortable, spacious, and thoughtfully arranged for a restful stay.</p>
+        <ul class="room-features">
+          <li>Extra Space</li>
+          <li>Multiple Beds</li>
+          <li>Hot Water</li>
+          <li>Terrace View</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="location-section">
+  <div class="location-inner">
+    <div>
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Guptkashi,<br><em>Uttarakhand</em></h2>
+      <div class="divider-left"></div>
+      <p>Strategically located in Guptkashi — the gateway to Kedarnath — Krrish Residency is easily accessible and perfectly positioned for pilgrims and mountain lovers.</p>
+      <ul class="nearby-list">
+        <li><span>Kedarnath Temple</span><span>~30 km</span></li>
+        <li><span>Sonprayag</span><span>~10 km</span></li>
+        <li><span>Ukhimath</span><span>~5 km</span></li>
+        <li><span>Rudraprayag</span><span>~50 km</span></li>
+        <li><span>Rishikesh</span><span>~180 km</span></li>
+      </ul>
+    </div>
+    <div>
+      <iframe
+        class="location-map"
+        src="https://maps.google.com/maps?q=Krrish+Residency+Guptkashi&output=embed"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Book Your <em>Stay</em></h2>
+    <div class="divider"></div>
+    <p style="color: var(--text-muted); font-size: 15px; line-height: 1.8;">Ready for a peaceful Himalayan retreat? Reach out to us directly to check availability and book your room at Krrish Residency.</p>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div class="contact-card-label">Call Us</div>
+        <a href="tel:+919634895456" class="contact-card-value">+91 96348 95456</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-card-label">Email Us</div>
+        <a href="mailto:snehamehra722@gmail.com" class="contact-card-value">snehamehra722@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div class="contact-card-label">Location</div>
+        <a href="https://maps.app.goo.gl/ckEs1qjnpmxTfTJt8" target="_blank" class="contact-card-value">Guptkashi, Rudraprayag, Uttarakhand</a>
+      </div>
+    </div>
+    <a href="tel:+919634895456" class="book-btn">Book Now — Call Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Krrish Residency</div>
+  <p>Guptkashi, Rudraprayag, Uttarakhand — Gateway to Kedarnath</p>
+  <p style="margin-top: 8px;">© 2024 Krrish Residency. All rights reserved.</p>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Hero slideshow
+  const slides = document.querySelectorAll('.hero-slide');
+  let current = 0;
+  setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  }, 5000);
+</script>
+
+</body>
+</html>
